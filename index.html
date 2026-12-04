@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia DATASY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a prévia fiel do produto, como ele vai aparecer de verdade
+   IDEA: as telas reais do DATASY, montadas com o CSS que foi para o código
+   PICTURE: login, portal com a IA e painel da TI
+   COLOUR and TYPE: a paleta do logo (preto, dourado, roxo, verde, vermelho); Montserrat no nome, Inter no texto
+   LAYOUT: navegação fixa no topo e uma tela por seção */
+
+:root { --dmx-vermelho:#D4A64A; --dmx-fundo:#F6F4F8; --dmx-cartao:#ffffff; --dmx-borda:#ECE8F2; --dmx-texto:#0F0E13;
+        --dmx-suave:#6E6878; }
+body.body--dark { --dmx-fundo:#0A0A0D; --dmx-cartao:#16141B; --dmx-borda:#2A2632; --dmx-texto:#ECE8F2; --dmx-suave:#A59FB0; }
+body, .q-page, .q-layout { background:var(--dmx-fundo) !important; color:var(--dmx-texto); }
+.dmx-topo { background:#0A0A0D !important; color:#ECE8F2; border-bottom:1px solid #2A2632; }
+.dmx-marca { font-weight:800; font-size:1.25rem; letter-spacing:.01em; color:#ffffff; }
+.dmx-marca b { color:#ffffff; font-weight:800; } .dmx-marca span { color:#D4A64A; }
+.dmx-titulo { color:var(--dmx-texto); font-size:1.7rem; font-weight:600; }
+.dmx-texto { color:var(--dmx-suave); }
+.dmx-barra { background:var(--dmx-cartao); border:1px solid var(--dmx-borda); border-radius:16px;
+             box-shadow:0 8px 30px rgba(0,0,0,.18); }
+.dmx-barra textarea { color:var(--dmx-texto) !important; }
+.dmx-cartao { background:var(--dmx-cartao) !important; border:1px solid var(--dmx-borda); color:var(--dmx-texto); }
+.dmx-carga { color:#ffffff; font-size:.92rem; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+             padding:3px 10px; border-radius:999px; }
+body:not(.body--dark) .dmx-carga { color:#0F0E13; background:#ECE8F2; border-color:#CFC9D8; }
+.dmx-carga b { color:inherit; }
+.dmx-sobre { background:var(--dmx-cartao); border:1px solid var(--dmx-borda); border-radius:14px; padding:12px 16px;
+             color:var(--dmx-texto); }
+.dmx-sobre b { color:var(--dmx-texto); margin-right:6px; }
+.dmx-base { height:calc(100vh - 72px); overflow:hidden; }
+.dmx-base > * { flex:none; }
+.dmx-base .dmx-grade { flex:1 1 auto; min-height:240px; width:100%; }
+.dmx-dicionario .q-expansion-item__content { max-height:260px; overflow:auto; }
+.dmx-lado .sec { display:flex; align-items:center; gap:10px; width:100%; min-width:0; }
+.dmx-lado .sec .nome { flex:1; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.3; color:#ECE8F2; }
+.dmx-tag { flex:none; border-radius:999px; padding:1px 9px; font-size:.72rem; font-weight:700; line-height:1.5; }
+.dmx-tag.verde { background:#14532d; color:#bbf7d0; } .dmx-tag.amarelo { background:#713f12; color:#fde68a; }
+.dmx-tag.vermelho { background:#7f1d1d; color:#fecaca; } .dmx-tag.cinza { background:#332E3C; color:#ECE8F2; }
+.dmx-lado .base-item { display:block; padding:6px 8px; border-radius:8px; }
+.dmx-lado .base-item .linha { display:flex; align-items:flex-start; gap:9px; }
+.dmx-lado .base-item span.n { white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
+.dmx-lado .bola { display:inline-block; width:9px; height:9px; border-radius:50%; flex:none; margin-top:5px; }
+.dmx-lado .bola.verde { background:#22c55e; } .dmx-lado .bola.amarelo { background:#eab308; } .dmx-lado .bola.vermelho { background:#ef4444; }
+.dmx-tipo { background:var(--dmx-cartao); border:1px solid var(--dmx-borda); border-radius:18px; padding:26px;
+            cursor:pointer; transition:border-color .15s, transform .15s; color:var(--dmx-texto); }
+.dmx-tipo:hover { border-color:#D4A64A; transform:translateY(-2px); }
+.dmx-tipo .ico { font-size:2.4rem; } .dmx-tipo b { display:block; font-size:1.3rem; margin-top:6px; }
+.dmx-tipo span { color:var(--dmx-suave); font-size:.92rem; }
+.dmx-dia { font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:#F2D27A; margin:14px 0 6px; }
+.dmx-dia.hoje { color:#D4A64A; font-weight:700; }
+.dmx-evento { display:flex; gap:14px; align-items:center; background:var(--dmx-cartao); border:1px solid var(--dmx-borda);
+              border-left:4px solid #8E4FD0; border-radius:10px; padding:10px 14px; margin-bottom:6px; }
+.dmx-evento .hora { width:96px; flex:none; font-weight:700; color:var(--dmx-texto); }
+.dmx-evento .sub { color:var(--dmx-suave); font-size:.82rem; }
+.dmx-modelo { font-size:.74rem; color:#A59FB0; margin-bottom:4px; }
+.dmx-modelo b { color:#F2D27A; font-weight:600; }
+.dmx-aviso-doc { background:rgba(234,179,8,.12); border:1px solid rgba(234,179,8,.45); color:var(--dmx-texto);
+                 border-radius:12px; padding:10px 14px; font-size:.88rem; margin-top:14px; }
+.dmx-aviso-doc b { color:#fde68a; }
+.dmx-intro { background:var(--dmx-cartao); border:1px solid var(--dmx-borda); border-radius:14px; padding:14px 18px;
+             margin-top:14px; color:var(--dmx-texto); }
+.dmx-intro .t { font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:#F2D27A; margin-bottom:8px; }
+.dmx-intro .i { display:flex; gap:10px; padding:4px 0; } .dmx-intro .i span { color:var(--dmx-suave); }
+.dmx-intro .pe { margin-top:8px; padding-top:8px; border-top:1px solid var(--dmx-borda); color:var(--dmx-suave);
+                 font-size:.86rem; }
+.dmx-painel { background:#0D0C11 !important; border-left:1px solid #2A2632; }
+.dmx-passo { background:#16141B; border:1px solid #2A2632; border-radius:10px; padding:10px 12px; }
+.dmx-passo pre, .dmx-passo .q-card { max-height:220px; overflow:auto; font-size:.75rem; }
+.dmx-dica { background:#16141B !important; border:1px solid #2A2632; color:#ECE8F2 !important; font-size:.82rem;
+            padding:8px 12px !important; line-height:1.5; max-width:320px; }
+.dmx-arq { display:flex; align-items:center; gap:12px; padding:10px 14px; border-bottom:1px solid var(--dmx-borda); }
+.dmx-arq:hover { background:var(--dmx-cartao); }
+.dmx-filtro { background:rgba(212,166,74,.14); border:1px solid rgba(212,166,74,.45); color:var(--dmx-texto);
+              border-radius:999px; padding:2px 6px 2px 12px; font-size:.85rem; display:inline-flex; align-items:center; gap:4px; }
+.dmx-lado { background:#0F0E13; color:#CFC9D8; }
+.dmx-lado .marca-lado { display:flex; align-items:center; gap:10px; padding:16px 6px 14px; border-bottom:1px solid #211E28; }
+.dmx-lado .marca-lado .logo { width:36px; height:36px; flex:none; display:flex; }
+.dmx-lado .marca-lado .logo svg, .dmx-icone svg { width:100%; height:100%; display:block; }
+.dmx-lado .marca-lado b { color:#ffffff; font-size:1.1rem; } .dmx-lado .marca-lado b em { color:#D4A64A; font-style:normal; }
+.dmx-lado .marca-lado small { color:#A59FB0; display:block; }
+.dmx-lado .titulo-sec { font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:#6E6878; margin:16px 6px 6px; }
+.dmx-lado a, .dmx-lado .item { color:#CFC9D8; text-decoration:none; display:flex; align-items:center; gap:8px;
+  padding:7px 10px; border-radius:8px; font-size:.9rem; cursor:pointer; }
+.dmx-lado a:hover, .dmx-lado .item:hover { background:#211E28; color:#fff; }
+.dmx-conv .dmx-conv-x { opacity:0; transition:opacity .15s; } .dmx-conv:hover .dmx-conv-x { opacity:1; }
+@media (hover: none) { .dmx-conv .dmx-conv-x { opacity:.55; } }
+.dmx-lado .selo { margin-left:auto; background:#7B3FC4; color:#fff; border-radius:10px; padding:0 8px; font-size:.72rem; }
+.dmx-lado .selo.cinza { background:#332E3C; }
+.dmx-lado .q-expansion-item { border-radius:8px; }
+.dmx-lado .q-expansion-item .q-item { color:#CFC9D8; min-height:38px; padding:4px 10px; border-radius:8px; }
+.dmx-lado .q-expansion-item .q-item:hover { background:#211E28; color:#fff; }
+.dmx-lado .q-expansion-item .q-item__section--avatar { min-width:30px; }
+.dmx-lado .q-expansion-item__content { padding-left:14px; border-left:1px solid #211E28; margin-left:18px; }
+.dmx-lado .conexao { display:flex; gap:10px; padding:8px 10px; border-radius:10px; background:#16141B; margin:6px 0; }
+.dmx-lado .conexao .ponto { width:9px; height:9px; border-radius:50%; margin-top:6px; flex:none; }
+.dmx-lado .conexao .on { background:#22c55e; } .dmx-lado .conexao .off { background:#6E6878; }
+.dmx-lado .conexao b { color:#F5F2F8; font-size:.86rem; font-weight:600; display:block; }
+.dmx-lado .conexao span { color:#A59FB0; font-size:.76rem; line-height:1.35; display:block; }
+.dmx-conversa { max-width:920px; margin:0 auto; width:100%; min-width:0; }
+.dmx-conversa > * { max-width:100%; min-width:0; }
+.dmx-sugestao { background:var(--dmx-cartao); border:1px solid var(--dmx-borda); color:var(--dmx-texto);
+                border-radius:12px; padding:12px 14px; cursor:pointer; transition:border-color .15s, transform .15s; }
+.dmx-sugestao:hover { border-color:var(--dmx-vermelho); transform:translateY(-1px); }
+.dmx-entrada { max-width:920px; margin:0 auto; width:100%; }
+.dmx-login { position:relative; overflow:hidden; min-height:100vh; color:#ECE8F2;
+              background:
+                radial-gradient(900px 520px at 88% 8%, rgba(212,166,74,.20), transparent 60%),
+                radial-gradient(800px 560px at 6% 96%, rgba(142,79,208,.26), transparent 60%),
+                linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px) 0 0 / 44px 44px,
+                linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px) 0 0 / 44px 44px,
+                radial-gradient(700px 420px at 50% 110%, rgba(47,168,102,.16), transparent 60%),
+                linear-gradient(135deg,#060608 0%,#0E0B14 60%,#150F20 100%); }
+.dmx-login .rede { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+.dmx-login .rede line { stroke:rgba(148,163,184,.16); stroke-width:1; }
+.dmx-login .rede .fluxo { stroke-width:1.6; stroke-dasharray:6 14; animation:dmxFluxo 6s linear infinite; }
+.dmx-login .rede .fluxo.v { stroke:rgba(212,166,74,.6); } .dmx-login .rede .fluxo.a { stroke:rgba(176,123,232,.5); }
+.dmx-login .rede circle { fill:#B07BE8; opacity:.55; animation:dmxPulso 4s ease-in-out infinite; transform-box:fill-box;
+                          transform-origin:center; }
+.dmx-login .rede circle.v { fill:#D4A64A; }
+@keyframes dmxFluxo { to { stroke-dashoffset:-200; } }
+@keyframes dmxPulso { 0%, 100% { opacity:.25; transform:scale(.8); } 50% { opacity:.85; transform:scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .dmx-login .rede .fluxo, .dmx-login .rede circle { animation:none; } }
+.dmx-login > .apresenta, .dmx-login > .cartao { position:relative; z-index:1; }
+.dmx-login .apresenta { max-width:640px; }
+.dmx-login h1 { font-size:2.4rem; font-weight:700; color:#fff; line-height:1.15; margin:0; }
+.dmx-login h1 b { color:#ffffff; } .dmx-login h1 span { color:#D4A64A; }
+.dmx-login .sub { color:#CFC9D8; font-size:1.05rem; line-height:1.55; margin-top:12px; }
+.dmx-login .faz { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:22px; }
+.dmx-login .faz div { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:12px; }
+.dmx-login .faz b { color:#fff; display:block; font-size:.95rem; } .dmx-login .faz span { color:#A59FB0; font-size:.8rem; }
+.dmx-login .rotulo { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:#F2D27A; margin:26px 0 8px; }
+.dmx-login .sistemas { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+.dmx-login .sistemas div:last-child:nth-child(4n+3) { grid-column:span 2; }
+.dmx-login .sistemas div { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); color:#F5F2F8;
+                          border-radius:10px; padding:8px 10px; }
+.dmx-login .sistemas b { display:block; font-size:.86rem; } .dmx-login .sistemas span { color:#A59FB0; font-size:.72rem; }
+.dmx-login .cartao { background:rgba(18,15,24,.78); border:1px solid rgba(255,255,255,.12); color:#ECE8F2;
+                     backdrop-filter:blur(8px); border-radius:18px; padding:32px; width:380px; box-shadow:0 20px 60px rgba(0,0,0,.45);
+                     align-self:stretch; justify-content:center; }
+.dmx-login .cartao .dmx-marca { color:#fff; }
+@media (max-width: 900px) { .dmx-login .faz, .dmx-login .sistemas { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+/* ===== DATASY: paleta do logo (fundo escuro, dourado, roxo, verde e vermelho) ===== */
+:root { --ds-ouro:#D4A64A; --ds-ouro-claro:#F2D27A; --ds-roxo:#8E4FD0; --ds-verde:#2FA866; --ds-vermelho:#E03A3E; }
+.dmx-marca b, .dmx-lado .marca-lado b, .dmx-login h1 b { background:linear-gradient(180deg,#F6DB8A,#C8962F); -webkit-background-clip:text;
+  background-clip:text; color:transparent !important; }
+.dmx-marca, .dmx-lado .marca-lado b, .dmx-login h1 { letter-spacing:.04em; }
+.dmx-topo { box-shadow:inset 0 -1px 0 rgba(212,166,74,.18); }
+.dmx-login .cartao { border-top:3px solid #D4A64A; }
+.dmx-sugestao:hover, .dmx-tipo:hover { box-shadow:0 0 0 1px rgba(212,166,74,.35), 0 10px 30px rgba(142,79,208,.18); }
+.q-btn.bg-primary, .q-btn.bg-red-6, .q-btn.bg-red-7, .q-btn.bg-red-8 { color:#1A1409 !important; font-weight:600; }
+.q-btn.bg-primary { background:linear-gradient(180deg,#E6BE63,#C08E33) !important; }
+.dmx-tag.verde { background:#123D27; color:#B8F0CF; }
+::selection { background:rgba(142,79,208,.45); }
+.bg-red-7, .bg-red-6, .bg-red-8 { background: #D4A64A !important; }
+.text-red-7, .text-red-6, .text-red-4, .text-red-8 { color: #D4A64A !important; }
+.marca-lado em, .dmx-marca span, .apresenta h1 span { color: #D4A64A !important; }
+
+
+  :root { --dmx-vermelho:#D4A64A; --dmx-fundo:#0A0A0D; --dmx-lado:#0F0E13; --dmx-cartao:#16141B; --dmx-borda:#2A2632;
+          --dmx-texto:#ECE8F2; --dmx-suave:#A59FB0; }
+  body, .q-page, .q-layout { background: var(--dmx-fundo) !important; color: var(--dmx-texto);
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .pn-topo { background: #0A0A0D !important; border-bottom: 1px solid var(--dmx-borda); }
+  .pn-marca { font-weight: 800; font-size: 1.15rem; color: #fff; letter-spacing: .01em; }
+  .pn-marca em { color: var(--dmx-vermelho); font-style: normal; }
+  .pn-marca small { font-weight: 400; color: var(--dmx-suave); font-size: .85rem; margin-left: 6px; }
+  .pn-logo { width: 32px; height: 32px; display: flex; flex: none; } .pn-logo svg { width: 100%; height: 100%; }
+  .pn-lado { background: var(--dmx-lado) !important; color: #CFC9D8; }
+  .pn-lado .q-expansion-item .q-item { color: #CFC9D8; min-height: 38px; padding: 4px 10px; border-radius: 8px; }
+  .pn-lado .q-expansion-item .q-item:hover { background: #211E28; color: #fff; }
+  .pn-lado .q-expansion-item__content { padding-left: 6px; border-left: 1px solid #211E28; margin-left: 20px; }
+  .pn-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; color: #CFC9D8;
+             font-size: .9rem; cursor: pointer; text-decoration: none; }
+  .pn-item:hover { background: #211E28; color: #fff; }
+  .pn-item.ativo { background: rgba(212, 166, 74, .16); color: #fff; box-shadow: inset 3px 0 0 var(--dmx-vermelho); }
+  .pn-item .novo { margin-left: auto; font-size: .62rem; font-weight: 700; letter-spacing: .04em; padding: 0 6px;
+                   border-radius: 8px; background: #14532d; color: #bbf7d0; }
+  .pn-cartao { background: var(--dmx-cartao); border: 1px solid var(--dmx-borda); border-radius: 12px; }
+  .pn-titulo { font-size: 1.35rem; font-weight: 600; color: #F5F2F8; }
+  .pn-sub { font-size: .82rem; color: var(--dmx-suave); overflow-wrap: anywhere; }
+  .pn-kpi, .pn-cartao { min-width: 0; overflow-wrap: anywhere; }
+  .pn-grupo { font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; color: #6E6878; margin-top: 6px; }
+  .pn-kpi { padding: 12px 14px; border-radius: 12px; background: var(--dmx-cartao); border: 1px solid var(--dmx-borda); }
+  .pn-kpi .v { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+  .pn-kpi .r { font-size: .75rem; color: var(--dmx-suave); }
+  .pn-kpi.clicavel { cursor: pointer; transition: transform .08s; }
+  .pn-kpi.clicavel:hover { transform: translateY(-1px); border-color: #332E3C; }
+  .pn-kpi.ativo { outline: 2px solid currentColor; }
+  .q-table__container { background: var(--dmx-cartao) !important; border: 1px solid var(--dmx-borda); border-radius: 12px; }
+  .q-table th { font-weight: 600 !important; color: #CFC9D8 !important; }
+  .q-table tbody tr:hover { background: rgba(212, 166, 74, .06); }
+  .pn-lateral { width: min(560px, 100vw); max-width: 100vw; height: 100vh; border-radius: 0; background: var(--dmx-lado);
+                border-left: 3px solid var(--dmx-vermelho); }
+  .pn-ajuda { font-size: .74rem; color: var(--dmx-suave); margin-top: -4px; }
+  .pn-quadro-antigo { width: 100%; height: calc(100vh - 58px); border: 0; display: block; background: var(--dmx-fundo); }
+  .pn-sem-borda .nicegui-content { padding: 0 !important; }
+  .q-tab--active { color: var(--dmx-vermelho) !important; }
+
+  /* ===== DATASY: paleta do logo ===== */
+  .pn-marca { letter-spacing: .04em; background: linear-gradient(180deg,#F6DB8A,#C8962F); -webkit-background-clip: text;
+              background-clip: text; color: transparent; }
+  .pn-marca em { -webkit-text-fill-color: currentColor; }
+  .pn-marca small { -webkit-text-fill-color: #A59FB0; }
+  .pn-topo { box-shadow: inset 0 -1px 0 rgba(212,166,74,.18); }
+  .pn-item.ativo { background: linear-gradient(90deg, rgba(212,166,74,.18), rgba(142,79,208,.08)); }
+  .q-btn.bg-primary { color: #1A1409 !important; font-weight: 600; background: linear-gradient(180deg,#E6BE63,#C08E33) !important; }
+  .pn-kpi.clicavel:hover { border-color: rgba(212,166,74,.45); }
+
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;background:#0A0A0D;color:#ECE8F2}
+.dmx-marca,.dmx-login h1,.pn-marca,.dmx-lado .marca-lado b{font-family:Montserrat,Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.q-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:9px 16px;font:600 .95rem Inter,sans-serif;cursor:pointer;min-height:40px}
+.q-btn.flat{background:transparent;color:#CFC9D8}
+.q-btn:focus-visible{outline:2px solid #F2D27A;outline-offset:2px}
+</style>
+</head>
+<body class="body--dark">
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:10px max(4vw,14px);background:rgba(10,10,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid #2A2632;overflow-x:auto}
+.nav .lg{width:30px;height:30px;flex:none}.nav .lg svg{width:100%;height:100%}
+.nav b{font-family:Montserrat,sans-serif;letter-spacing:.05em;margin:0 14px 0 6px;background:linear-gradient(180deg,#F6DB8A,#C8962F);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.nav a{flex:none;color:#CFC9D8;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.9rem}
+.nav a:hover{background:#211E28;color:#fff}
+.cap{padding:26px max(4vw,14px) 10px;color:#A59FB0;font-size:.9rem;max-width:1100px}
+.cap h2{font:700 1.5rem Montserrat,sans-serif;color:#F5F2F8;margin:0 0 4px}
+.moldura{margin:0 max(4vw,14px) 14px;border:1px solid #2A2632;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+<nav class="nav" aria-label="Telas">
+  <span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="dsD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA866"/><stop offset=".55" stop-color="#7B3FC4"/><stop offset="1" stop-color="#A86BE6"/></linearGradient><linearGradient id="dsS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0565A"/><stop offset="1" stop-color="#B3202A"/></linearGradient><linearGradient id="dsO" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8862F"/><stop offset="1" stop-color="#F6DB8A"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0B0A0F"/><path fill="url(#dsD)" fill-rule="evenodd" d="M7 16h10.5C26.6 16 31.5 22 31.5 32S26.6 48 17.5 48H7zM14 22.5v19h3.2c4.6 0 7-3.3 7-9.5s-2.4-9.5-7-9.5z"/><path d="M52 22.5c-2.6-3.4-11.5-4.4-13.8.6-2.6 5.6 6.4 7.1 10.1 9.4 4.4 2.7 4.1 8.6-.9 10.4-4.3 1.5-9.6.2-12-2.9" fill="none" stroke="url(#dsS)" stroke-width="5.2" stroke-linecap="round"/><path d="M33 15.5C40 10 48 9.5 55 8.5" fill="none" stroke="url(#dsO)" stroke-width="3" stroke-linecap="round"/><path fill="#F6DB8A" d="M58.5 7.5l-7.2-2.6 2.2 7.4z"/><circle cx="44" cy="11" r="1.6" fill="#F2D27A"/><circle cx="38" cy="30" r="1.3" fill="#F2D27A"/><rect x="7" y="53" width="51" height="3.5" rx="1.75" fill="#2FA866"/><rect x="7" y="53" width="20" height="3.5" rx="1.75" fill="#D4A64A"/></svg></span><b>DATASY · prévia</b>
+  <a href="#login">Login</a><a href="#portal">Portal com a IA</a><a href="#painel">Painel da TI</a><a href="#github">GitHub</a>
+</nav>
+
+<!-- ============ LOGIN ============ -->
+<style>
+.dmx-login{display:flex;align-items:center;justify-content:center;padding:44px 28px;min-height:auto}
+.dmx-login .wrap{display:flex;gap:56px;align-items:stretch;position:relative;z-index:1}
+.dmx-login .apresenta{display:flex;flex-direction:column}
+.dmx-login .cartao{display:flex;flex-direction:column;align-items:center;gap:8px}
+@media(max-width:980px){.dmx-login .wrap{flex-direction:column;gap:28px}.dmx-login .cartao{width:100%}}
+@media(max-width:600px){.dmx-login{padding:28px 16px}.dmx-login h1{font-size:1.8rem}}
+</style>
+<section id="login">
+  <div class="cap"><h2>Tela de login do portal</h2>O fundo com a rede de dados agora brilha em dourado, roxo e verde; o nome sai em dourado e o botão principal acompanha.</div>
+  <div class="moldura">
+    <div class="dmx-login">
+      <svg class="rede" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="683" y1="174" x2="760" y2="326"/><line x1="683" y1="174" x2="519" y2="103"/><line x1="828" y1="686" x2="768" y2="616"/><line x1="828" y1="686" x2="723" y2="766"/><line x1="118" y1="94" x2="121" y2="246"/><line x1="118" y1="94" x2="292" y2="316"/><line x1="1117" y1="116" x2="1127" y2="140"/><line x1="1117" y1="116" x2="1175" y2="81"/><line x1="768" y1="616" x2="723" y2="766"/><line x1="138" y1="539" x2="115" y2="590"/><line x1="138" y1="539" x2="146" y2="610"/><line x1="459" y1="58" x2="519" y2="103"/><line x1="459" y1="58" x2="512" y2="112"/><line x1="196" y1="464" x2="138" y2="539"/><line x1="196" y1="464" x2="261" y2="544"/><line x1="876" y1="91" x2="878" y2="167"/><line x1="876" y1="91" x2="683" y2="174"/><line x1="512" y1="112" x2="519" y2="103"/><line x1="1148" y1="454" x2="1108" y2="457"/><line x1="1148" y1="454" x2="1219" y2="426"/><line x1="141" y1="866" x2="146" y2="610"/><line x1="141" y1="866" x2="231" y2="615"/><line x1="1178" y1="146" x2="1127" y2="140"/><line x1="1178" y1="146" x2="1175" y2="81"/><line x1="477" y1="665" x2="388" y2="735"/><line x1="477" y1="665" x2="528" y2="833"/><line x1="1304" y1="616" x2="1189" y2="674"/><line x1="1304" y1="616" x2="1219" y2="484"/><line x1="146" y1="610" x2="115" y2="590"/><line x1="1219" y1="426" x2="1219" y2="484"/><line x1="121" y1="246" x2="292" y2="316"/><line x1="292" y1="316" x2="404" y2="401"/><line x1="292" y1="316" x2="196" y2="464"/><line x1="878" y1="167" x2="939" y2="314"/><line x1="1189" y1="335" x2="1196" y2="327"/><line x1="1189" y1="335" x2="1219" y2="426"/><line x1="1167" y1="855" x2="1189" y2="674"/><line x1="1167" y1="855" x2="1036" y2="716"/><line x1="1416" y1="205" x2="1287" y2="230"/><line x1="1416" y1="205" x2="1478" y2="84"/><line x1="231" y1="615" x2="219" y2="580"/><line x1="231" y1="615" x2="261" y2="544"/><line x1="1189" y1="674" x2="1036" y2="716"/><line x1="404" y1="401" x2="261" y2="544"/><line x1="219" y1="580" x2="261" y2="544"/><line x1="1478" y1="84" x2="1267" y2="94"/><line x1="1287" y1="230" x2="1196" y2="327"/><line x1="1108" y1="457" x2="1095" y2="526"/><line x1="663" y1="496" x2="768" y2="616"/><line x1="663" y1="496" x2="760" y2="326"/><line x1="1219" y1="484" x2="1148" y2="454"/><line x1="760" y1="326" x2="939" y2="314"/><line x1="528" y1="833" x2="388" y2="735"/><line x1="1196" y1="327" x2="1219" y2="426"/><line x1="1095" y1="526" x2="1148" y2="454"/><line x1="1267" y1="94" x2="1175" y2="81"/><line x1="1267" y1="94" x2="1178" y2="146"/><line class="fluxo a" x1="683" y1="174" x2="760" y2="326" style="animation-delay:-0.0s"/><line class="fluxo v" x1="1117" y1="116" x2="1175" y2="81" style="animation-delay:-1.3s"/><line class="fluxo a" x1="196" y1="464" x2="261" y2="544" style="animation-delay:-2.6s"/><line class="fluxo v" x1="141" y1="866" x2="231" y2="615" style="animation-delay:-3.9s"/><line class="fluxo a" x1="146" y1="610" x2="115" y2="590" style="animation-delay:-5.2s"/><line class="fluxo v" x1="1189" y1="335" x2="1219" y2="426" style="animation-delay:-6.5s"/><line class="fluxo a" x1="1189" y1="674" x2="1036" y2="716" style="animation-delay:-7.8s"/><line class="fluxo v" x1="663" y1="496" x2="760" y2="326" style="animation-delay:-9.1s"/><line class="fluxo a" x1="1267" y1="94" x2="1178" y2="146" style="animation-delay:-10.4s"/><circle class="v" cx="683" cy="174" r="3.2" style="animation-delay:-0.00s"/><circle class="" cx="828" cy="686" r="2.2" style="animation-delay:-0.37s"/><circle class="" cx="118" cy="94" r="2.2" style="animation-delay:-0.74s"/><circle class="" cx="1117" cy="116" r="3.2" style="animation-delay:-1.11s"/><circle class="" cx="768" cy="616" r="2.2" style="animation-delay:-1.48s"/><circle class="v" cx="138" cy="539" r="2.2" style="animation-delay:-1.85s"/><circle class="" cx="459" cy="58" r="3.2" style="animation-delay:-2.22s"/><circle class="" cx="196" cy="464" r="2.2" style="animation-delay:-2.59s"/><circle class="" cx="876" cy="91" r="2.2" style="animation-delay:-2.96s"/><circle class="" cx="512" cy="112" r="3.2" style="animation-delay:-3.33s"/><circle class="v" cx="1148" cy="454" r="2.2" style="animation-delay:-3.70s"/><circle class="" cx="141" cy="866" r="2.2" style="animation-delay:-0.07s"/><circle class="" cx="1178" cy="146" r="3.2" style="animation-delay:-0.44s"/><circle class="" cx="477" cy="665" r="2.2" style="animation-delay:-0.81s"/><circle class="" cx="1304" cy="616" r="2.2" style="animation-delay:-1.18s"/><circle class="v" cx="146" cy="610" r="3.2" style="animation-delay:-1.55s"/><circle class="" cx="1219" cy="426" r="2.2" style="animation-delay:-1.92s"/><circle class="" cx="121" cy="246" r="2.2" style="animation-delay:-2.29s"/><circle class="" cx="115" cy="590" r="3.2" style="animation-delay:-2.66s"/><circle class="" cx="292" cy="316" r="2.2" style="animation-delay:-3.03s"/><circle class="v" cx="878" cy="167" r="2.2" style="animation-delay:-3.40s"/><circle class="" cx="1127" cy="140" r="3.2" style="animation-delay:-3.77s"/><circle class="" cx="1189" cy="335" r="2.2" style="animation-delay:-0.14s"/><circle class="" cx="1167" cy="855" r="2.2" style="animation-delay:-0.51s"/><circle class="" cx="1416" cy="205" r="3.2" style="animation-delay:-0.88s"/><circle class="v" cx="231" cy="615" r="2.2" style="animation-delay:-1.25s"/><circle class="" cx="1189" cy="674" r="2.2" style="animation-delay:-1.62s"/><circle class="" cx="404" cy="401" r="3.2" style="animation-delay:-1.99s"/><circle class="" cx="219" cy="580" r="2.2" style="animation-delay:-2.36s"/><circle class="" cx="1478" cy="84" r="2.2" style="animation-delay:-2.73s"/><circle class="v" cx="1175" cy="81" r="3.2" style="animation-delay:-3.10s"/><circle class="" cx="1287" cy="230" r="2.2" style="animation-delay:-3.47s"/><circle class="" cx="1036" cy="716" r="2.2" style="animation-delay:-3.84s"/><circle class="" cx="1108" cy="457" r="3.2" style="animation-delay:-0.21s"/><circle class="" cx="663" cy="496" r="2.2" style="animation-delay:-0.58s"/><circle class="v" cx="1219" cy="484" r="2.2" style="animation-delay:-0.95s"/><circle class="" cx="760" cy="326" r="3.2" style="animation-delay:-1.32s"/><circle class="" cx="528" cy="833" r="2.2" style="animation-delay:-1.69s"/><circle class="" cx="388" cy="735" r="2.2" style="animation-delay:-2.06s"/><circle class="" cx="519" cy="103" r="3.2" style="animation-delay:-2.43s"/><circle class="v" cx="1196" cy="327" r="2.2" style="animation-delay:-2.80s"/><circle class="" cx="1095" cy="526" r="2.2" style="animation-delay:-3.17s"/><circle class="" cx="723" cy="766" r="3.2" style="animation-delay:-3.54s"/><circle class="" cx="939" cy="314" r="2.2" style="animation-delay:-3.91s"/><circle class="" cx="1267" cy="94" r="2.2" style="animation-delay:-0.28s"/><circle class="v" cx="261" cy="544" r="3.2" style="animation-delay:-0.65s"/></svg>
+      <div class="wrap">
+        <div class="apresenta">
+          <h1>Bem-vindo ao <b>DATA</b><span>SY</span></h1>
+          <div class="sub">A plataforma de dados e inteligência artificial da sua empresa. Os sistemas que vocês já usam chegam ao DATASY, viram bases organizadas e atualizadas sozinhas, e a IA trabalha com você em cima delas: responde perguntas, cruza informações, lê documentos e e-mails, e prepara relatórios — sempre com as suas permissões.</div>
+          <div class="faz">
+            <div><b>💬 Converse com a IA</b><span>pergunte em português sobre os seus dados</span></div>
+            <div><b>📊 Bases atualizadas</b><span>as informações oficiais de cada área, num lugar só</span></div>
+            <div><b>🛠️ Estúdio</b><span>peça painéis, formulários e automações</span></div>
+          </div>
+          <div class="rotulo">Conectado ao Warehouse da sua empresa</div>
+          <div class="sub" style="font-size:.9rem;margin:0 0 10px">O DATASY lê as bases do Warehouse, que recebe e atualiza as informações dos principais sistemas do mercado:</div>
+          <div class="sistemas"><div><b>SAP</b><span>S/4HANA e Business One</span></div><div><b>TOTVS</b><span>Protheus, RM e Datasul</span></div><div><b>Outros ERPs</b><span>Senior, Sankhya, Omie, Dynamics 365, Oracle</span></div><div><b>Microsoft 365</b><span>SharePoint, OneDrive, Teams e Excel</span></div><div><b>Warehouses e bancos</b><span>Fabric, SQL Server, Snowflake, BigQuery</span></div><div><b>CRM</b><span>Salesforce, HubSpot, RD Station, Pipedrive</span></div><div><b>Atendimento</b><span>GLPI, Jira, ServiceNow, Zendesk</span></div><div><b>BI e nuvem</b><span>Power BI, Tableau, Azure, AWS, Google</span></div></div>
+        </div>
+        <div class="cartao">
+          <div class="dmx-icone" style="width:64px;height:64px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="dsD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA866"/><stop offset=".55" stop-color="#7B3FC4"/><stop offset="1" stop-color="#A86BE6"/></linearGradient><linearGradient id="dsS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0565A"/><stop offset="1" stop-color="#B3202A"/></linearGradient><linearGradient id="dsO" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8862F"/><stop offset="1" stop-color="#F6DB8A"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0B0A0F"/><path fill="url(#dsD)" fill-rule="evenodd" d="M7 16h10.5C26.6 16 31.5 22 31.5 32S26.6 48 17.5 48H7zM14 22.5v19h3.2c4.6 0 7-3.3 7-9.5s-2.4-9.5-7-9.5z"/><path d="M52 22.5c-2.6-3.4-11.5-4.4-13.8.6-2.6 5.6 6.4 7.1 10.1 9.4 4.4 2.7 4.1 8.6-.9 10.4-4.3 1.5-9.6.2-12-2.9" fill="none" stroke="url(#dsS)" stroke-width="5.2" stroke-linecap="round"/><path d="M33 15.5C40 10 48 9.5 55 8.5" fill="none" stroke="url(#dsO)" stroke-width="3" stroke-linecap="round"/><path fill="#F6DB8A" d="M58.5 7.5l-7.2-2.6 2.2 7.4z"/><circle cx="44" cy="11" r="1.6" fill="#F2D27A"/><circle cx="38" cy="30" r="1.3" fill="#F2D27A"/><rect x="7" y="53" width="51" height="3.5" rx="1.75" fill="#2FA866"/><rect x="7" y="53" width="20" height="3.5" rx="1.75" fill="#D4A64A"/></svg></div>
+          <div class="dmx-marca" style="font-size:2rem"><b>DATA</b><span>SY</span></div>
+          <div style="color:#A59FB0;font-size:.875rem">Entre com o seu e-mail da sua empresa</div>
+          <button class="q-btn bg-red-7" style="margin-top:16px;width:100%">➜ Entrar com sua conta</button>
+          <div style="color:#A59FB0;font-size:.75rem;text-align:center;margin-top:8px">O acesso usa a sua conta Microsoft. Você vê só as bases liberadas para você.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTAL ============ -->
+<style>
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:640px;background:var(--dmx-fundo)}
+.app .dmx-lado{padding:0 12px 16px;border-right:1px solid #211E28}
+.app .dmx-topo{display:flex;align-items:center;gap:12px;padding:12px 20px}
+.app main{display:flex;flex-direction:column}
+.chat{flex:1;padding:26px 20px 10px}
+.msg{max-width:720px;border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.msg.eu{margin-left:auto;background:#211E28;border:1px solid #2A2632}
+.msg.ia{background:var(--dmx-cartao);border:1px solid var(--dmx-borda)}
+.tab{width:100%;border-collapse:collapse;margin-top:8px;font-size:.88rem}
+.tab th,.tab td{padding:6px 8px;border-bottom:1px solid #2A2632;text-align:left}
+.tab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barra-v{height:8px;border-radius:4px;background:linear-gradient(90deg,#8E4FD0,#D4A64A)}
+.sug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.entrada{padding:0 20px 20px}
+.entrada .dmx-barra{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.entrada input{flex:1;background:transparent;border:0;color:var(--dmx-texto);font:16px Inter,sans-serif;outline:none;min-height:40px}
+@media(max-width:820px){.app{grid-template-columns:1fr}.app .dmx-lado{display:none}.sug{grid-template-columns:1fr}}
+</style>
+<section id="portal">
+  <div class="cap"><h2>Portal: a conversa com a IA</h2>Menu lateral com o logo DS, status das bases em verde, amarelo e vermelho, destaques em roxo e a cor principal em dourado.</div>
+  <div class="moldura">
+    <div class="app">
+      <aside class="dmx-lado">
+        <div class="marca-lado"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="dsD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA866"/><stop offset=".55" stop-color="#7B3FC4"/><stop offset="1" stop-color="#A86BE6"/></linearGradient><linearGradient id="dsS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0565A"/><stop offset="1" stop-color="#B3202A"/></linearGradient><linearGradient id="dsO" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8862F"/><stop offset="1" stop-color="#F6DB8A"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0B0A0F"/><path fill="url(#dsD)" fill-rule="evenodd" d="M7 16h10.5C26.6 16 31.5 22 31.5 32S26.6 48 17.5 48H7zM14 22.5v19h3.2c4.6 0 7-3.3 7-9.5s-2.4-9.5-7-9.5z"/><path d="M52 22.5c-2.6-3.4-11.5-4.4-13.8.6-2.6 5.6 6.4 7.1 10.1 9.4 4.4 2.7 4.1 8.6-.9 10.4-4.3 1.5-9.6.2-12-2.9" fill="none" stroke="url(#dsS)" stroke-width="5.2" stroke-linecap="round"/><path d="M33 15.5C40 10 48 9.5 55 8.5" fill="none" stroke="url(#dsO)" stroke-width="3" stroke-linecap="round"/><path fill="#F6DB8A" d="M58.5 7.5l-7.2-2.6 2.2 7.4z"/><circle cx="44" cy="11" r="1.6" fill="#F2D27A"/><circle cx="38" cy="30" r="1.3" fill="#F2D27A"/><rect x="7" y="53" width="51" height="3.5" rx="1.75" fill="#2FA866"/><rect x="7" y="53" width="20" height="3.5" rx="1.75" fill="#D4A64A"/></svg></span><div><b>DATA<em>SY</em></b><small>inteligência e fluxo de dados</small></div></div>
+        <div class="titulo-sec">Conversas</div>
+        <a class="item">💬 Compras em aberto do mês</a>
+        <a class="item">💬 Frota parada hoje</a>
+        <a class="item">💬 Notas fiscais da semana</a>
+        <div class="titulo-sec">Bases conectadas</div>
+        <div class="base-item"><div class="linha"><span class="bola verde"></span><span class="n">SAP · Pedidos de compra</span></div></div>
+        <div class="base-item"><div class="linha"><span class="bola verde"></span><span class="n">Acelera · Obras</span></div></div>
+        <div class="base-item"><div class="linha"><span class="bola amarelo"></span><span class="n">TOTVS RM · Folha</span></div></div>
+        <div class="base-item"><div class="linha"><span class="bola vermelho"></span><span class="n">Bysat · Telemetria</span></div></div>
+        <div class="titulo-sec">Estúdio</div>
+        <a class="item">📊 Painel de Suprimentos <span class="selo">novo</span></a>
+        <a class="item">📌 Visão: SC pendentes <span class="selo cinza">3</span></a>
+        <div class="titulo-sec">Microsoft 365</div>
+        <div class="conexao"><span class="ponto on"></span><div><b>Conectado</b><span>arquivos, e-mails e agenda, só para você</span></div></div>
+      </aside>
+      <main>
+        <div class="dmx-topo"><div class="dmx-marca"><b>DATA</b><span>SY</span></div><span class="dmx-carga">Bases atualizadas há <b>1 min</b></span><span style="flex:1"></span><button class="q-btn bg-primary">＋ Nova conversa</button></div>
+        <div class="chat dmx-conversa">
+          <div class="msg eu">Quais fornecedores tiveram mais pedidos de compra em aberto este mês?</div>
+          <div class="msg ia">
+            <div class="dmx-modelo">Respondido por <b>Claude</b> · consultou SAP · Pedidos de compra</div>
+            Os cinco fornecedores com mais pedidos em aberto em dezembro:
+            <table class="tab"><thead><tr><th>Fornecedor</th><th>Pedidos</th><th style="width:30%"></th></tr></thead><tbody>
+              <tr><td>Concremix Materiais</td><td class="n">42</td><td><div class="barra-v" style="width:100%"></div></td></tr>
+              <tr><td>Aço Forte Distribuidora</td><td class="n">31</td><td><div class="barra-v" style="width:74%"></div></td></tr>
+              <tr><td>Brita Sul Mineração</td><td class="n">24</td><td><div class="barra-v" style="width:57%"></div></td></tr>
+              <tr><td>Transportes Vale Azul</td><td class="n">17</td><td><div class="barra-v" style="width:40%"></div></td></tr>
+              <tr><td>Elétrica Paulista</td><td class="n">11</td><td><div class="barra-v" style="width:26%"></div></td></tr>
+            </tbody></table>
+            <div style="color:#6E6878;font-size:.78rem;margin-top:8px">Dados de exemplo para a prévia.</div>
+          </div>
+          <div class="sug">
+            <div class="dmx-sugestao"><b>📈 Monte um painel</b><div class="dmx-texto" style="font-size:.86rem">com esses pedidos por comprador</div></div>
+            <div class="dmx-sugestao"><b>✉️ Prepare um e-mail</b><div class="dmx-texto" style="font-size:.86rem">para os compradores com a lista</div></div>
+            <div class="dmx-sugestao"><b>⏰ Toda segunda às 8h</b><div class="dmx-texto" style="font-size:.86rem">mande esse resumo para mim</div></div>
+          </div>
+        </div>
+        <div class="entrada dmx-entrada"><div class="dmx-barra"><input aria-label="Pergunte à IA" placeholder="Pergunte qualquer coisa sobre os dados da empresa…"><button class="q-btn bg-primary">Enviar</button></div></div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAINEL ============ -->
+<style>
+.pn{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:560px;background:var(--dmx-fundo)}
+.pn .pn-lado{padding:14px 10px}
+.pn .pn-topo{display:flex;align-items:center;gap:10px;padding:12px 18px}
+.pn .corpo{padding:20px}
+.pn table{width:100%;border-collapse:collapse;font-size:.88rem}
+.pn th,.pn td{padding:9px 12px;border-bottom:1px solid #2A2632;text-align:left}
+.pn th{color:#CFC9D8;font-weight:600}
+.chip{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+.chip.ok{background:#123D27;color:#B8F0CF}.chip.at{background:#4A3510;color:#F2D27A}.chip.er{background:#4A1418;color:#FFC9CB}.chip.ro{background:#2E1A47;color:#D9C2F5}
+@media(max-width:820px){.pn{grid-template-columns:1fr}.pn .pn-lado{display:none}}
+</style>
+<section id="painel">
+  <div class="cap"><h2>Painel de controle da TI</h2>As mesmas cores no painel: KPIs com borda colorida, situações em verde, dourado, vermelho e roxo, e o item ativo do menu marcado em dourado.</div>
+  <div class="moldura">
+    <div class="pn">
+      <aside class="pn-lado">
+        <div class="pn-grupo">Dados</div>
+        <a class="pn-item ativo">🏠 Painel geral</a><a class="pn-item">⚙️ Pipelines</a><a class="pn-item">🔎 Monitoramento</a>
+        <div class="pn-grupo">IA do DATASY</div>
+        <a class="pn-item">🧠 Neurônios</a><a class="pn-item">🤖 Robôs <span class="novo">NOVO</span></a><a class="pn-item">📊 Uso e gastos</a>
+        <div class="pn-grupo">Sistema</div>
+        <a class="pn-item">🎨 Marca do DATASY</a><a class="pn-item">📘 Manual</a>
+      </aside>
+      <div>
+        <div class="pn-topo"><span class="pn-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="dsD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA866"/><stop offset=".55" stop-color="#7B3FC4"/><stop offset="1" stop-color="#A86BE6"/></linearGradient><linearGradient id="dsS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0565A"/><stop offset="1" stop-color="#B3202A"/></linearGradient><linearGradient id="dsO" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8862F"/><stop offset="1" stop-color="#F6DB8A"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0B0A0F"/><path fill="url(#dsD)" fill-rule="evenodd" d="M7 16h10.5C26.6 16 31.5 22 31.5 32S26.6 48 17.5 48H7zM14 22.5v19h3.2c4.6 0 7-3.3 7-9.5s-2.4-9.5-7-9.5z"/><path d="M52 22.5c-2.6-3.4-11.5-4.4-13.8.6-2.6 5.6 6.4 7.1 10.1 9.4 4.4 2.7 4.1 8.6-.9 10.4-4.3 1.5-9.6.2-12-2.9" fill="none" stroke="url(#dsS)" stroke-width="5.2" stroke-linecap="round"/><path d="M33 15.5C40 10 48 9.5 55 8.5" fill="none" stroke="url(#dsO)" stroke-width="3" stroke-linecap="round"/><path fill="#F6DB8A" d="M58.5 7.5l-7.2-2.6 2.2 7.4z"/><circle cx="44" cy="11" r="1.6" fill="#F2D27A"/><circle cx="38" cy="30" r="1.3" fill="#F2D27A"/><rect x="7" y="53" width="51" height="3.5" rx="1.75" fill="#2FA866"/><rect x="7" y="53" width="20" height="3.5" rx="1.75" fill="#D4A64A"/></svg></span><span class="pn-marca">DATA<em>SY</em><small>Painel de controle</small></span></div>
+        <div class="corpo">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="pn-titulo">Painel geral</div><div class="pn-sub">Os números do dia, as execuções e os erros recentes.</div></div><span style="flex:1"></span><button class="q-btn flat">↻ Atualizar</button><button class="q-btn bg-primary">▶ Executar agora</button></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:16px 0">
+            <div class="pn-kpi clicavel" style="border-left:4px solid #D4A64A"><div class="v" style="color:#D4A64A">128</div><div class="r">Execuções hoje</div></div>
+            <div class="pn-kpi clicavel" style="border-left:4px solid #2FA866"><div class="v" style="color:#2FA866">97%</div><div class="r">Bases em dia</div></div>
+            <div class="pn-kpi clicavel" style="border-left:4px solid #8E4FD0"><div class="v" style="color:#B07BE8">3</div><div class="r">Rodando agora</div></div>
+            <div class="pn-kpi clicavel" style="border-left:4px solid #E03A3E"><div class="v" style="color:#E03A3E">2</div><div class="r">Com erro</div></div>
+          </div>
+          <div class="pn-cartao" style="overflow-x:auto"><table><thead><tr><th>Pipeline</th><th>Situação</th><th>Última execução</th></tr></thead><tbody>
+            <tr><td>Espelho SAP · compras</td><td><span class="chip ok">Em dia</span></td><td style="white-space:nowrap">há 1 min</td></tr>
+            <tr><td>TOTVS RM · folha</td><td><span class="chip at">Atrasada</span></td><td style="white-space:nowrap">há 3 h</td></tr>
+            <tr><td>Bysat · telemetria</td><td><span class="chip er">Com erro</span></td><td style="white-space:nowrap">há 42 min</td></tr>
+            <tr><td>Radar de licitações</td><td><span class="chip ro">Rodando</span></td><td style="white-space:nowrap">agora</td></tr>
+          </tbody></table></div>
+          <div style="color:#6E6878;font-size:.78rem;margin-top:8px">Dados de exemplo para a prévia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GITHUB ============ -->
+<style>
+.gh{background:#0D1117;padding:28px clamp(16px,4vw,40px);color:#E6EDF3}
+.gh img{width:100%;height:auto;display:block;border-radius:12px}
+.gh h3{font:600 1.3rem Inter,sans-serif;border-bottom:1px solid #30363D;padding-bottom:8px;margin:26px 0 12px}
+.gh ul{padding-left:20px;margin:0}.gh li{margin:4px 0;color:#C9D1D9}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.pal div{flex:1 1 140px;border-radius:10px;padding:46px 12px 10px;font-size:.82rem;border:1px solid #30363D}
+</style>
+<section id="github">
+  <div class="cap"><h2>Topo do README no GitHub</h2>O banner e a paleta que abrem a página do repositório.</div>
+  <div class="moldura">
+    <div class="gh">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDM2MCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRBVEFTWSBJbnRlbGxpZ2VuY2UgUGxhdGZvcm0iPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnT3VybyIgY3g9Ijc4JSIgY3k9IjE4JSIgcj0iNTUlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNENEE2NEEiIHN0b3Atb3BhY2l0eT0iLjI4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDRBNjRBIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnUm94byIgY3g9IjglIiBjeT0iOTUlIiByPSI2MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhFNEZEMCIgc3RvcC1vcGFjaXR5PSIuMzIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4RTRGRDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdWZXJkZSIgY3g9IjUwJSIgY3k9IjEyMCUiIHI9IjQ1JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMkZBODY2IiBzdG9wLW9wYWNpdHk9Ii4yMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJGQTg2NiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idE91cm8iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkRCOEEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCODg2MkYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJkc0QiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyRkE4NjYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzdCM0ZDNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0E4NkJFNiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImRzUyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0YwNTY1QSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0IzMjAyQSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImRzTyIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I4ODYyRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Y2REI4QSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjM2MCIgcng9IjI0IiBmaWxsPSIjMEEwQTBEIi8+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzYwIiByeD0iMjQiIGZpbGw9InVybCgjZ091cm8pIi8+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzYwIiByeD0iMjQiIGZpbGw9InVybCgjZ1JveG8pIi8+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzYwIiByeD0iMjQiIGZpbGw9InVybCgjZ1ZlcmRlKSIvPgogIDxnIHN0cm9rZT0iI0Q0QTY0QSIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSIxLjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjUgMTIiPgogICAgPHBhdGggZD0iTTUyMCAzMDAgQzcwMCAyNTAgODIwIDEyMCAxMTUwIDYwIi8+CiAgICA8cGF0aCBkPSJNNTYwIDMzMCBDNzYwIDMwMCA5MDAgMjAwIDExNjAgMTYwIiBzdHJva2U9IiM4RTRGRDAiIHN0cm9rZS1vcGFjaXR5PSIuNCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjRjJEMjdBIj48Y2lyY2xlIGN4PSIxMTEwIiBjeT0iMjYwIiByPSI0Ii8+PGNpcmNsZSBjeD0iOTMwIiBjeT0iMTI4IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTA2MCIgY3k9Ijg4IiByPSIzLjUiLz48Y2lyY2xlIGN4PSI4ODAiIGN5PSIyNTIiIHI9IjMiIGZpbGw9IiNFMDNBM0UiLz48Y2lyY2xlIGN4PSIxMDEwIiBjeT0iMjAwIiByPSI0IiBmaWxsPSIjQjA3QkU4Ii8+PC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwIDcwKSBzY2FsZSgzLjQ1KSI+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI2RzRCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTcgMTZoMTAuNUMyNi42IDE2IDMxLjUgMjIgMzEuNSAzMlMyNi42IDQ4IDE3LjUgNDhIN3pNMTQgMjIuNXYxOWgzLjJjNC42IDAgNy0zLjMgNy05LjVzLTIuNC05LjUtNy05LjV6Ii8+CiAgICA8cGF0aCBkPSJNNTIgMjIuNWMtMi42LTMuNC0xMS41LTQuNC0xMy44LjYtMi42IDUuNiA2LjQgNy4xIDEwLjEgOS40IDQuNCAyLjcgNC4xIDguNi0uOSAxMC40LTQuMyAxLjUtOS42LjItMTItMi45IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZHNTKSIgc3Ryb2tlLXdpZHRoPSI1LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTMzIDE1LjVDNDAgMTAgNDggOS41IDU1IDguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2RzTykiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBmaWxsPSIjRjZEQjhBIiBkPSJNNTguNSA3LjVsLTcuMi0yLjYgMi4yIDcuNHoiLz4KICAgIDxyZWN0IHg9IjciIHk9IjUzIiB3aWR0aD0iNTEiIGhlaWdodD0iMy41IiByeD0iMS43NSIgZmlsbD0iIzJGQTg2NiIvPjxyZWN0IHg9IjciIHk9IjUzIiB3aWR0aD0iMjAiIGhlaWdodD0iMy41IiByeD0iMS43NSIgZmlsbD0iI0Q0QTY0QSIvPgogIDwvZz4KICA8dGV4dCB4PSIzMzAiIHk9IjE3NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjkyIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0idXJsKCN0T3VybykiPkRBVEFTWTwvdGV4dD4KICA8dGV4dCB4PSIzMzQiIHk9IjIyMCIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iNyIgZmlsbD0iI0NGQzlEOCI+SU5URUxMSUdFTkNFIFBMQVRGT1JNPC90ZXh0PgogIDx0ZXh0IHg9IjMzNCIgeT0iMjY4IiBmb250LWZhbWlseT0iJ1NlZ29lIFVJJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiNENEE2NEEiPkEgaW50ZWxpZ8OqbmNpYSBlIG8gZmx1eG8gZGUgZGFkb3MgZW0gdW0gw7puaWNvIG1vdmltZW50bzwvdGV4dD4KPC9zdmc+Cg==" alt="Banner DATASY">
+      <h3>🟣 O que ele faz nas empresas</h3>
+      <ul>
+        <li><b>IA corporativa</b> que responde com os dados reais da empresa e respeita as permissões de cada pessoa</li>
+        <li><b>Dados integrados</b>: SAP, ERPs, SQL, SharePoint, notas fiscais e câmeras num Warehouse sempre atualizado</li>
+        <li><b>Estúdio</b>: painéis, apps e KPIs criados conversando</li>
+        <li><b>Teams, WhatsApp, Telegram, Slack e MCP</b>: a IA onde as pessoas já estão</li>
+        <li><b>Governança e LGPD</b>: RLS, cofre de segredos, auditoria e controle de gastos da IA</li>
+      </ul>
+      <h3>🎨 Identidade visual</h3>
+      <div class="pal">
+        <div style="background:#0A0A0D">Preto <b>#0A0A0D</b></div>
+        <div style="background:#D4A64A;color:#1A1409">Dourado <b>#D4A64A</b></div>
+        <div style="background:#8E4FD0">Roxo <b>#8E4FD0</b></div>
+        <div style="background:#2FA866">Verde <b>#2FA866</b></div>
+        <div style="background:#E03A3E">Vermelho <b>#E03A3E</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="height:40px"></div>
+</body>
+</html>
