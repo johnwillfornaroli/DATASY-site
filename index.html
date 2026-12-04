@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DATASY · apresentação</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lançamento de produto, confiante e limpo
+   IDEA: a vitrine de uma loja de apps, com o mesmo app aberto no computador e no celular
+   PICTURE: as duas telas funcionando de verdade, lado a lado
+   COLOUR and TYPE: preto da marca, dourado para ação, roxo e verde só em brilhos; Plus Jakarta Sans
+   LAYOUT: título curto, seletor de tela, e as duas molduras */
+:root{color-scheme:dark;--bg:#07070a;--ink:#f1edf7;--suave:#a8a1b4;--linha:rgba(255,255,255,.09);--ouro:#d4a64a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 40% at 10% 0%,rgba(142,79,208,.28),transparent 70%),radial-gradient(35% 35% at 95% 5%,rgba(212,166,74,.18),transparent 70%),radial-gradient(40% 30% at 50% 100%,rgba(47,168,102,.12),transparent 70%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{padding:clamp(28px,4vw,56px) max(5vw,16px) 10px;max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end}
+.topo h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.035em;margin:0;text-wrap:balance;max-width:16ch}
+.topo h1 em{font-style:normal;background:linear-gradient(90deg,#f4d585,#b98bf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topo p{color:var(--suave);margin:0;max-width:520px;flex:1 1 320px}
+.telas{display:flex;flex-wrap:wrap;gap:8px;padding:18px max(5vw,16px) 0;max-width:1500px;margin:0 auto}
+.telas button{font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--linha);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.telas button[aria-pressed=true]{background:linear-gradient(135deg,#f4d585,#c8962f);color:#1b1407;border-color:transparent}
+.telas button:focus-visible{outline:2px solid #f4d585;outline-offset:2px}
+</style>
+<header class="topo">
+  <h1>O DATASY com cara de <em>aplicativo</em>.</h1>
+  <p>Novo visual, igual no computador e no celular. As duas telas abaixo funcionam: clique, navegue e faça uma pergunta. Os dados são de exemplo.</p>
+</header>
+<nav class="telas" aria-label="Escolher tela">
+  <button data-t="login">Login</button>
+  <button data-t="chat" aria-pressed="true">Conversa com a IA</button>
+  <button data-t="bases">Bases</button>
+  <button data-t="equipe">Pessoas</button>
+  <button data-t="auditoria">Auditoria</button>
+</nav>
+
+<style>
+.palco{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:32px;align-items:start;padding:24px max(5vw,16px) 56px;max-width:1500px;margin:0 auto}
+.rotulo{font-size:13px;color:var(--suave);font-weight:700;margin:0 0 10px 4px}
+.navegador{border-radius:16px;border:1px solid var(--linha);background:#0d0c11;box-shadow:0 40px 90px -40px rgba(0,0,0,.9);overflow:hidden}
+.navegador .barra{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--linha);background:#121018}
+.navegador .barra i{width:11px;height:11px;border-radius:50%;background:#3a3542}
+.navegador .barra span{margin-left:12px;flex:1;max-width:420px;font-size:12.5px;color:var(--suave);background:rgba(255,255,255,.05);border-radius:8px;padding:5px 12px}
+.janela{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden}
+.janela iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.celular{width:410px;padding:10px;border-radius:56px;background:linear-gradient(160deg,#2a2631,#121016);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.celular .tela{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:#07070a}
+.celular .tela::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:2}
+.celular .status{height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font-size:14px;font-weight:700}
+.celular .status b{font-size:11px;letter-spacing:1px}
+.celular iframe{width:390px;height:798px;border:0;display:block}
+@media (max-width:1100px){.palco{grid-template-columns:1fr}.lado-celular{justify-self:center}}
+@media (max-width:440px){.celular{transform:scale(.86);transform-origin:top center;margin-bottom:-120px}}
+</style>
+<main class="palco">
+  <section aria-label="Computador">
+    <p class="rotulo">Computador</p>
+    <div class="navegador">
+      <div class="barra"><i></i><i></i><i></i><span>app.datasy.com.br</span></div>
+      <div class="janela" id="janela"><iframe id="pc" title="DATASY no computador" src="app.html#chat"></iframe></div>
+    </div>
+  </section>
+  <section class="lado-celular" aria-label="Celular">
+    <p class="rotulo">Celular (instalável como aplicativo)</p>
+    <div class="celular"><div class="tela"><div class="status"><span>12:10</span><b>5G ▮▮▮</b></div><iframe id="cel" title="DATASY no celular" src="app.html#chat"></iframe></div></div>
+  </section>
+</main>
+
+<script>
+{
+  const janela = document.getElementById("janela"), pc = document.getElementById("pc"), cel = document.getElementById("cel");
+  const ajustar = () => { pc.style.transform = `scale(${janela.clientWidth / 1440})`; };
+  const ro = new ResizeObserver(ajustar); ro.observe(janela); ajustar();
+  const botoes = [...document.querySelectorAll(".telas button")];
+  const abrir = (t) => {
+    botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+    const url = "app.html?v=" + Date.now() + "#" + t;
+    pc.src = url; cel.src = url;
+  };
+  botoes.forEach((b) => b.addEventListener("click", () => abrir(b.dataset.t)));
+}
+</script>
+</body>
+</html>
